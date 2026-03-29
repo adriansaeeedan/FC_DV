@@ -1,0 +1,47 @@
+task:
+  type: PanopticSegmentationTask
+  model:
+    type: PanopticFPN
+    num_thing_classes: 80
+    num_stuff_classes: 53
+    pretrained: false
+    pretrained_backbone: true
+    semantic_hidden_channels: 128
+    instance_score_thresh: 0.6
+    stuff_area_limit: 4096
+
+dataset:
+  type: COCOPanoptic
+  train:
+    images_dir: /data/coco/train2017
+    panoptic_dir: /data/coco/panoptic_train2017
+    ann_file: /data/coco/annotations/panoptic_train2017.json
+  val:
+    images_dir: /data/coco/val2017
+    panoptic_dir: /data/coco/panoptic_val2017
+    ann_file: /data/coco/annotations/panoptic_val2017.json
+  transforms:
+    - type: RandomHorizontalFlip
+      p: 0.5
+    - type: ToTensor
+
+optimizer:
+  type: SGD
+  lr: 0.02
+  momentum: 0.9
+  weight_decay: 0.0001
+
+scheduler:
+  type: MultiStepLR
+  milestones: [8, 11]
+  gamma: 0.1
+
+training:
+  epochs: 12
+  batch_size: 2
+  num_workers: 4
+  checkpoint_interval: 1
+  log_interval: 100
+  output_dir: output/panoptic_fpn_r50_coco
+  device: cuda
+  seed: 42

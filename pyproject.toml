@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fc-vision"
+version = "0.1.0"
+description = "Modular PyTorch framework for computer vision research"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "torchvision>=0.15",
+    "omegaconf>=2.3",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+detection = ["pycocotools"]
+segmentation = ["panopticapi"]
+tracking = ["motmetrics"]
+logging = ["tensorboard", "wandb"]
+dev = ["pytest", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fc_vision*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

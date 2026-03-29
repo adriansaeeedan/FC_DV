@@ -1,0 +1,53 @@
+task:
+  type: ClassificationTask
+  model:
+    type: ClassificationModel
+    backbone:
+      type: ResNet
+      depth: 18
+      pretrained: false
+      out_indices: [4]
+    num_classes: 10
+  topk: [1, 5]
+
+dataset:
+  type: CIFAR10
+  train:
+    root: /tmp/cifar10
+    train: true
+    download: true
+  val:
+    root: /tmp/cifar10
+    train: false
+    download: true
+  transforms:
+    - type: RandomCrop
+      size: 32
+      padding: 4
+    - type: RandomHorizontalFlip
+      p: 0.5
+    - type: ToTensor
+    - type: Normalize
+      mean: [0.4914, 0.4822, 0.4465]
+      std: [0.2470, 0.2435, 0.2616]
+
+optimizer:
+  type: SGD
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 0.0005
+
+scheduler:
+  type: MultiStepLR
+  milestones: [100, 150]
+  gamma: 0.1
+
+training:
+  epochs: 200
+  batch_size: 128
+  num_workers: 4
+  checkpoint_interval: 10
+  log_interval: 100
+  output_dir: output/resnet18_cifar10
+  device: cuda
+  seed: 42

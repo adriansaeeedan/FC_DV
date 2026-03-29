@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: fc-vision
+Version: 0.1.0
+Summary: Modular PyTorch framework for computer vision research
+Requires-Python: >=3.10
+Requires-Dist: torch>=2.0
+Requires-Dist: torchvision>=0.15
+Requires-Dist: omegaconf>=2.3
+Requires-Dist: pyyaml>=6.0
+Provides-Extra: detection
+Requires-Dist: pycocotools; extra == "detection"
+Provides-Extra: segmentation
+Requires-Dist: panopticapi; extra == "segmentation"
+Provides-Extra: tracking
+Requires-Dist: motmetrics; extra == "tracking"
+Provides-Extra: logging
+Requires-Dist: tensorboard; extra == "logging"
+Requires-Dist: wandb; extra == "logging"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pytest-cov; extra == "dev"

@@ -1,0 +1,23 @@
+task:
+  type: ToyTask
+  in_features: 4
+  out_features: 2
+
+optimizer:
+  type: Adam
+  lr: 0.01
+
+scheduler:
+  type: StepLR
+  step_size: 5
+  gamma: 0.5
+
+training:
+  epochs: 2
+  batch_size: 16
+  num_workers: 0
+  log_interval: 5
+  checkpoint_interval: 1
+  output_dir: output/toy
+  device: cpu
+  seed: 0
