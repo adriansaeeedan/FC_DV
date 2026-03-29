@@ -16,7 +16,7 @@ import torchvision.models.detection as tv_det
 from torchvision.models.detection import MaskRCNN_ResNet50_FPN_Weights
 
 from fc_vision.models.base import BaseModel
-from fc_vision.models.classification_model import MODEL_REGISTRY
+from fc_vision.models.registry import MODEL_REGISTRY
 from fc_vision.models.heads.segmentation_head import SemanticFPNHead
 
 

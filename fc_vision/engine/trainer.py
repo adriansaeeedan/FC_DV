@@ -115,7 +115,6 @@ class Trainer:
         for batch in self.train_dataloader:
             batch = self._batch_to_device(batch)
             self._call_hooks("before_step")
-
             self.optimizer.zero_grad()
 
             if self.mixed_precision and self._scaler is not None:
@@ -123,14 +122,15 @@ class Trainer:
                     loss_dict = self.task.train_step(batch)
                 total_loss = sum(loss_dict.values())
                 self._scaler.scale(total_loss).backward()
-                self._call_hooks("before_step")  # grad clip runs here
+                self._scaler.unscale_(self.optimizer)   # unscale before grad clip
+                self._call_hooks("after_backward")
                 self._scaler.step(self.optimizer)
                 self._scaler.update()
             else:
                 loss_dict = self.task.train_step(batch)
                 total_loss = sum(loss_dict.values())
                 total_loss.backward()
-                self._call_hooks("before_step")  # grad clip runs here
+                self._call_hooks("after_backward")
                 self.optimizer.step()
 
             self.global_step += 1

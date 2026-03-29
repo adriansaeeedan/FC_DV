@@ -9,9 +9,7 @@ import torch
 from fc_vision.models.backbones.registry import BACKBONE_REGISTRY
 from fc_vision.models.base import BaseModel
 from fc_vision.models.heads.registry import HEAD_REGISTRY
-from fc_vision.registry import Registry
-
-MODEL_REGISTRY = Registry("model")
+from fc_vision.models.registry import MODEL_REGISTRY
 
 
 @MODEL_REGISTRY.register

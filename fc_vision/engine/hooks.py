@@ -31,7 +31,13 @@ class TrainerHook:
         """Called at the beginning of each epoch."""
 
     def before_step(self, trainer: "Trainer") -> None:
-        """Called before each optimizer step."""
+        """Called before the forward pass of each iteration."""
+
+    def after_backward(self, trainer: "Trainer") -> None:
+        """Called after loss.backward() and before optimizer.step().
+
+        Use this for gradient clipping or gradient inspection.
+        """
 
     def after_step(self, trainer: "Trainer", loss_dict: dict[str, Any]) -> None:
         """Called after each optimizer step."""
@@ -122,12 +128,12 @@ class LRSchedulerHook(TrainerHook):
 
 
 class GradientClipHook(TrainerHook):
-    """Clips gradient norms before the optimizer step."""
+    """Clips gradient norms after backward, before optimizer step."""
 
     def __init__(self, max_norm: float = 1.0) -> None:
         self.max_norm = max_norm
 
-    def before_step(self, trainer: "Trainer") -> None:
+    def after_backward(self, trainer: "Trainer") -> None:
         import torch
         torch.nn.utils.clip_grad_norm_(
             trainer.task.parameters(), self.max_norm

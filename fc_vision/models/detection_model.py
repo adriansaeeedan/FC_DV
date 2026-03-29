@@ -18,7 +18,7 @@ from torchvision.models.detection import (
 )
 
 from fc_vision.models.base import BaseModel
-from fc_vision.models.classification_model import MODEL_REGISTRY
+from fc_vision.models.registry import MODEL_REGISTRY
 
 
 @MODEL_REGISTRY.register

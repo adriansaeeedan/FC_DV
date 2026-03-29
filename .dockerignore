@@ -1,0 +1,35 @@
+# Build artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Test / coverage output
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Datasets and model weights (mount at runtime, don't bake into image)
+data/
+outputs/
+*.pth
+*.pt
+*.ckpt
+
+# Version control
+.git/
+.gitignore
+
+# IDE / OS
+.vscode/
+.idea/
+*.DS_Store
+*.swp
+
+# Docs
+docs/
+*.md
+!README.md

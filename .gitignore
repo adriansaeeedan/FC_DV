@@ -1,0 +1,77 @@
+# ── Python ────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+MANIFEST
+
+# ── Virtual environments ───────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# ── PyTorch / model artefacts ─────────────────────────────────────
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.safetensors
+
+# ── Experiment outputs ────────────────────────────────────────────
+outputs/
+runs/
+wandb/
+mlruns/
+lightning_logs/
+
+# ── Datasets (download/mount separately) ─────────────────────────
+data/
+
+# ── Jupyter ───────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Testing & coverage ────────────────────────────────────────────
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.lcov
+
+# ── Type checking ─────────────────────────────────────────────────
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# ── Logs ──────────────────────────────────────────────────────────
+*.log
+train.log
+
+# ── OS ────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDEs ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ── Docker ────────────────────────────────────────────────────────
+.docker/
+
+# ── Secrets / environment ─────────────────────────────────────────
+.env
+.env.*
+!.env.example
+secrets/

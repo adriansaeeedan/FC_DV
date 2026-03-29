@@ -1,0 +1,52 @@
+task:
+  type: TrackingTask
+  sort_max_age: 1
+  sort_min_hits: 3
+  sort_iou_threshold: 0.3
+  det_score_threshold: 0.5
+
+model:
+  type: TrackingModel
+  backbone: resnet50_fpn
+  pretrained: false
+  with_reid: false
+
+dataset:
+  train:
+    type: MOTDataset
+    root: data/MOT17/train
+    split: train
+    min_visibility: 0.25
+    gt_class_id: 1
+  val:
+    type: MOTDataset
+    root: data/MOT17/train
+    split: train
+    sequences:
+      - MOT17-02-FRCNN
+      - MOT17-04-FRCNN
+
+training:
+  epochs: 10
+  batch_size: 1
+  num_workers: 2
+  log_interval: 50
+  checkpoint_interval: 1
+  output_dir: outputs/sort_mot17
+  device: cuda
+  seed: 0
+  grad_clip: 1.0
+
+optimizer:
+  type: SGD
+  lr: 0.005
+  momentum: 0.9
+  weight_decay: 0.0001
+
+scheduler:
+  type: StepLR
+  step_size: 5
+  gamma: 0.1
+
+evaluation:
+  iou_threshold: 0.5

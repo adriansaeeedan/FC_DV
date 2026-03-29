@@ -1,0 +1,76 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────
+# fc-vision service definitions
+#
+# Usage:
+#   docker compose run --rm train-cpu   # CPU training
+#   docker compose run --rm train-gpu   # GPU training (needs NVIDIA runtime)
+#   docker compose run --rm test        # run the test suite
+#   docker compose run --rm shell       # interactive CPU shell
+# ─────────────────────────────────────────────────────────────────
+
+x-common: &common
+  build:
+    context: .
+    target: cpu
+  volumes:
+    # Live-mount source so edits are immediately visible without rebuilding
+    - .:/workspace
+    # Persist dataset cache and checkpoints across runs
+    - fc_vision_data:/workspace/data
+    - fc_vision_outputs:/workspace/outputs
+  environment:
+    - PYTHONUNBUFFERED=1
+
+services:
+  # ── CPU training ────────────────────────────────────────────────
+  train-cpu:
+    <<: *common
+    command: >
+      python -m fc_vision.tools.train
+      --config fc_vision/configs/tracking/sort_mot17.yaml
+      training.device=cpu
+
+  # ── GPU training ────────────────────────────────────────────────
+  train-gpu:
+    <<: *common
+    build:
+      context: .
+      target: gpu
+    command: >
+      python -m fc_vision.tools.train
+      --config fc_vision/configs/tracking/sort_mot17.yaml
+      training.device=cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  # ── Test suite ──────────────────────────────────────────────────
+  test:
+    <<: *common
+    command: python -m pytest tests/ -q
+
+  # ── Benchmark runner ────────────────────────────────────────────
+  benchmark:
+    <<: *common
+    command: >
+      python -m fc_vision.tools.benchmark
+      --configs ${BENCHMARK_CONFIGS:-fc_vision/configs/tracking/sort_mot17.yaml}
+      --checkpoints ${BENCHMARK_CHECKPOINTS:-outputs/checkpoint.pth}
+      --output-dir outputs/benchmark
+
+  # ── Interactive shell ───────────────────────────────────────────
+  shell:
+    <<: *common
+    entrypoint: /bin/bash
+    stdin_open: true
+    tty: true
+
+volumes:
+  fc_vision_data:
+  fc_vision_outputs:
